@@ -1,4 +1,3 @@
-# Homestead Builder
 ### make your own image!
 [![GitHub release](https://img.shields.io/github/release/Artistan/homstead-builder.svg)](https://github.com/Artistan/homstead-builder/releases)
 
@@ -94,3 +93,75 @@ Homestead Builders's lead maintainer is [Charles Peterson](https://github.com/Ar
 
 ## License
 Code is under the MIT.
+
+
+# Help
+
+Remote hosted images for team
+
+_make a local copy from remote source and force it to override the exist box if it exists._
+` ##  vagrant box add --force custom-homestead "http://domain.com/homestead/custom/virtualbox.box" ;;`
+
+Homestead.yaml
+```
+---
+name: "Chuck-Dev"
+ip: "192.168.10.10"
+memory: 1028
+cpus: 1
+provider: virtualbox
+box: "artistan/virtualbox-elastic-plus"
+version: ">= 0"
+
+authorize: ~/.ssh/id_rsa.pub
+
+keys:
+    - ~/.ssh/id_rsa
+
+folders:
+    - map: ~/PhpstormProjects
+      to: /home/vagrant/Code
+      type: "nfs"
+
+sites:
+    - map: homestead.campnative.com
+      to: /home/vagrant/Code/camp-native/camp-app/public
+      schedule: false
+    - map: estools.chuck.dev
+      to: /home/vagrant/Code/chuck.web/vhosts/estools/public
+      schedule: true
+    - map: lnk.chuck.dev
+      to: /home/vagrant/Code/chuck.web/vhosts/lnk/public
+      schedule: false
+    - map: crawl.chuck.dev
+      to: /home/vagrant/Code/chuck.web/vhosts/crawler/public
+      schedule: false
+    - map: redis.chuck.dev
+      to: /home/vagrant/Code/chuck.web/vhosts/phpredmin/public
+      schedule: false
+    - map: transfers.cp.benint.net
+      to: /home/vagrant/Code/billing/www
+      schedule: false
+    - map: ontime.chuck.dev
+      to: /home/vagrant/Code/github-ontime/public
+      schedule: true
+databases:
+    - homestead
+    - campnative_api
+
+# blackfire:
+#     - id: foo
+#       token: bar
+#       client-id: foo
+#       client-token: bar
+
+# ports:
+#     - send: 50000
+#       to: 5000
+#     - send: 7777
+#       to: 777
+#       protocol: udp
+
+```
+
+
