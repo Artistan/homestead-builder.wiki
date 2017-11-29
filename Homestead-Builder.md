@@ -95,7 +95,7 @@ Homestead Builders's lead maintainer is [Charles Peterson](https://github.com/Ar
 Code is under the MIT.
 
 
-# Help
+# How to use your new images
 
 Remote hosted images for team
 
